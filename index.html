@@ -1,0 +1,379 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="Soundcheck gives your team an AI caller that hesitates, pushes back and hangs up, the way people do.">
+  <title>Soundcheck</title>
+  <link rel="preload" href="assets/InstrumentSans-Variable.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="preload" href="assets/hero-video-poster.jpg" as="image">
+  <link rel="stylesheet" href="styles.css">
+  <script src="line-engine.js" defer></script>
+  <script src="main.js" defer></script>
+  <script src="palette.js" defer></script>
+  <script src="step-audio.js" defer></script>
+</head>
+<body id="top">
+  <header class="hero-header">
+    <a class="brand" href="./index.html" aria-label="Soundcheck home">
+      <svg class="wordmark" aria-hidden="true" focusable="false" preserveAspectRatio="none" overflow="visible" style="display: block;" width="1215.13" height="148.998" viewBox="0 0 1215.13 148.998" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="soundcheck-header-Group-25">
+<path id="soundcheck-header-Vector" d="M1020.68 148.998C1011.41 148.998 1003.13 146.747 995.851 142.243C988.699 137.608 983.004 131.317 978.765 123.37C974.66 115.291 972.607 106.153 972.607 95.9547C972.607 85.7566 974.66 76.7505 978.765 68.9364C983.004 61.1223 988.699 54.9637 995.851 50.4606C1003.13 45.9576 1011.35 43.706 1020.48 43.706C1028.03 43.706 1034.79 45.1629 1040.75 48.0766C1046.84 50.9904 1051.81 55.1623 1055.65 60.5925C1059.62 65.8902 1062.14 72.115 1063.2 79.2669H1048.5C1047.17 72.7772 1044.13 67.4795 1039.36 63.3738C1034.59 59.2681 1028.43 57.2152 1020.88 57.2152C1014.39 57.2152 1008.76 58.8045 1004 61.9831C999.228 65.1618 995.519 69.6648 992.871 75.4923C990.222 81.3198 988.897 88.1406 988.897 95.9547C988.897 103.769 990.222 110.656 992.871 116.616C995.519 122.576 999.228 127.211 1004 130.522C1008.9 133.833 1014.59 135.489 1021.08 135.489C1028.37 135.489 1034.46 133.502 1039.36 129.529C1044.26 125.423 1047.37 120.126 1048.7 113.636H1063.4C1062.2 120.655 1059.56 126.88 1055.45 132.31C1051.48 137.608 1046.51 141.714 1040.55 144.627C1034.59 147.541 1027.97 148.998 1020.68 148.998Z" fill="var(--blackberry)"/>
+<path id="soundcheck-header-Vector_2" d="M910.624 148.998C900.956 148.998 892.413 146.747 884.997 142.243C877.58 137.608 871.752 131.317 867.514 123.37C863.276 115.424 861.157 106.285 861.157 95.9547C861.157 85.6242 863.21 76.5518 867.315 68.7377C871.554 60.7912 877.447 54.6326 884.997 50.262C892.546 45.8913 901.221 43.706 911.022 43.706C920.425 43.706 928.57 45.7589 935.457 49.8646C942.477 53.9703 947.841 59.7316 951.549 67.1484C955.39 74.5652 957.31 83.3064 957.31 93.3721C957.31 94.6965 957.244 95.9547 957.112 97.1467C957.112 98.3387 956.979 99.6631 956.714 101.12H873.077V87.8095H946.98L941.815 95.1601C941.815 82.9753 939.099 73.6381 933.669 67.1484C928.372 60.5263 920.822 57.2152 911.022 57.2152C900.956 57.2152 892.811 60.7249 886.586 67.7444C880.494 74.6314 877.447 83.9686 877.447 95.756C877.447 107.808 880.494 117.477 886.586 124.761C892.811 131.913 901.088 135.489 911.419 135.489C917.909 135.489 923.604 134.098 928.504 131.317C933.404 128.403 936.98 124.297 939.232 119H954.33C951.019 128.271 945.457 135.621 937.643 141.051C929.961 146.349 920.955 148.998 910.624 148.998Z" fill="var(--blackberry)"/>
+<path id="soundcheck-header-Vector_3" d="M653.62 148.998C644.349 148.998 636.071 146.747 628.787 142.243C621.635 137.608 615.94 131.317 611.702 123.37C607.596 115.291 605.543 106.153 605.543 95.9547C605.543 85.7566 607.596 76.7505 611.702 68.9364C615.94 61.1223 621.635 54.9637 628.787 50.4606C636.071 45.9576 644.283 43.706 653.421 43.706C660.971 43.706 667.725 45.1629 673.685 48.0766C679.778 50.9904 684.744 55.1623 688.585 60.5925C692.558 65.8902 695.075 72.115 696.134 79.2669H681.433C680.109 72.7772 677.062 67.4795 672.295 63.3738C667.527 59.2681 661.368 57.2152 653.819 57.2152C647.329 57.2152 641.7 58.8045 636.932 61.9831C632.164 65.1618 628.456 69.6648 625.807 75.4923C623.158 81.3198 621.834 88.1406 621.834 95.9547C621.834 103.769 623.158 110.656 625.807 116.616C628.456 122.576 632.164 127.211 636.932 130.522C641.833 133.833 647.528 135.489 654.017 135.489C661.302 135.489 667.394 133.502 672.295 129.529C677.195 125.423 680.307 120.126 681.632 113.636H696.333C695.141 120.655 692.492 126.88 688.386 132.31C684.413 137.608 679.446 141.714 673.486 144.627C667.527 147.541 660.904 148.998 653.62 148.998Z" fill="var(--blackberry)"/>
+<path id="soundcheck-header-Vector_4" d="M575.347 147.012V123.371L577.334 123.967C574.817 131.648 570.182 137.741 563.427 142.244C556.805 146.747 548.858 148.998 539.587 148.998C530.449 148.998 522.436 146.813 515.549 142.442C508.795 138.072 503.497 131.979 499.656 124.165C495.948 116.351 494.093 107.213 494.093 96.7496C494.093 86.1541 496.014 76.8831 499.855 68.9366C503.695 60.99 509.059 54.8314 515.946 50.4608C522.833 46.0902 530.912 43.9049 540.183 43.9049C549.719 43.9049 557.732 46.2226 564.222 50.8581C570.711 55.4936 575.148 62.0495 577.532 70.5259L574.354 70.9232V3.97338H590.247V147.012H575.347ZM542.567 135.092C552.765 135.092 560.712 131.648 566.407 124.761C572.235 117.742 575.148 108.206 575.148 96.1536C575.148 84.3662 572.235 75.0289 566.407 68.1419C560.58 61.2549 552.633 57.8114 542.567 57.8114C532.502 57.8114 524.621 61.2549 518.926 68.1419C513.231 75.0289 510.384 84.5648 510.384 96.7496C510.384 108.669 513.231 118.073 518.926 124.96C524.621 131.714 532.502 135.092 542.567 135.092Z" fill="var(--blackberry)"/>
+<g id="soundcheck-header-Group-23">
+<path id="soundcheck-header-Vector_5" d="M336.588 45.6929V147.012" stroke-width="3.82046" stroke="var(--blackberry)"/>
+<path id="soundcheck-header-Vector_6" d="M353.72 45.6929V147.012" stroke-width="9.55116" stroke="var(--blackberry)"/>
+<path id="soundcheck-header-Vector_7" d="M373.031 45.6929V147.012" stroke-width="15.2819" stroke="var(--blackberry)"/>
+<path id="soundcheck-header-Vector_8" d="M390.402 147.011V45.6926H405.301V69.5324H406.295V147.011H390.402ZM462.914 147.011V80.6575C462.914 72.9759 460.994 67.2146 457.153 63.3738C453.312 59.5329 447.617 57.6125 440.068 57.6125C433.446 57.6125 427.552 59.0694 422.387 61.9831C417.354 64.8969 413.38 68.9364 410.467 74.1016C407.685 79.2669 406.295 85.293 406.295 92.1801L403.712 68.1417C407.156 60.5925 412.387 54.6325 419.407 50.2619C426.559 45.8913 434.638 43.706 443.644 43.706C454.239 43.706 462.715 46.7522 469.073 52.8446C475.562 58.8045 478.807 66.6848 478.807 76.4856V147.011H462.914Z" fill="var(--blackberry)"/>
+</g>
+<path id="soundcheck-header-Vector_9" d="M757.467 147.012V3.97338H773.36V147.012H757.467ZM829.98 147.012V80.6577C829.98 72.9761 828.059 67.2148 824.218 63.374C820.378 59.5331 814.683 57.6127 807.133 57.6127C800.511 57.6127 794.617 59.0696 789.452 61.9833C784.419 64.8971 780.446 68.9366 777.532 74.1018C774.751 79.2671 773.36 85.2933 773.36 92.1803L770.778 68.1419C774.221 60.5927 779.453 54.6327 786.472 50.2621C793.624 45.8915 801.703 43.7062 810.709 43.7062C821.305 43.7062 829.781 46.7524 836.138 52.8448C842.628 58.8047 845.873 66.685 845.873 76.4858V147.012H829.98Z" fill="var(--blackberry)"/>
+<path id="soundcheck-header-Vector_10" d="M711.622 3.97338V147.011" stroke-width="3.82046" stroke="var(--blackberry)"/>
+<path id="soundcheck-header-Vector_11" d="M726.903 3.97338V147.011" stroke-width="9.55116" stroke="var(--blackberry)"/>
+<path id="soundcheck-header-Vector_12" d="M742.185 3.97338V147.011" stroke-width="15.2819" stroke="var(--blackberry)"/>
+<g id="soundcheck-header-Group-24">
+<path id="soundcheck-header-Vector_13" d="M1127.13 147.011V0H1143.02V147.011H1127.13ZM1193.28 147.011L1139.44 94.3655L1191.29 45.6928H1213.15L1154.94 98.9348L1155.93 89.5975L1215.13 147.011H1193.28Z" fill="var(--blackberry)"/>
+<path id="soundcheck-header-Vector_14" d="M1078.68 0V147.011" stroke-width="3.82046" stroke="var(--blackberry)"/>
+<path id="soundcheck-header-Vector_15" d="M1095.82 0V147.011" stroke-width="9.55116" stroke="var(--blackberry)"/>
+<path id="soundcheck-header-Vector_16" d="M1115.13 0V147.011" stroke-width="15.2819" stroke="var(--blackberry)"/>
+</g>
+<path id="soundcheck-header-Vector_17" d="M269.069 148.998C262.447 148.998 256.553 147.673 251.388 145.025C246.223 142.243 242.183 138.402 239.27 133.502C236.356 128.469 234.899 122.708 234.899 116.218V45.6925H250.792V112.046C250.792 119.728 252.646 125.489 256.355 129.33C260.195 133.171 265.626 135.091 272.645 135.091C279.002 135.091 284.631 133.635 289.532 130.721C294.432 127.807 298.273 123.768 301.054 118.602C303.968 113.305 305.425 107.278 305.425 100.524L308.007 124.562C304.696 132.111 299.531 138.071 292.512 142.442C285.492 146.813 277.678 148.998 269.069 148.998ZM306.418 147.011V123.172H305.425V45.6925H321.318V147.011H306.418Z" fill="var(--blackberry)"/>
+<path id="soundcheck-header-Vector_18" d="M169.453 148.998C159.52 148.998 150.778 146.68 143.229 142.045C135.68 137.409 129.786 131.118 125.548 123.172C121.442 115.093 119.39 106.02 119.39 95.9547C119.39 85.7566 121.509 76.7505 125.747 68.9364C129.985 61.1223 135.812 54.9637 143.229 50.4606C150.778 45.9576 159.52 43.706 169.453 43.706C179.519 43.706 188.26 45.9576 195.677 50.4606C203.226 54.9637 209.053 61.1223 213.159 68.9364C217.397 76.7505 219.516 85.7566 219.516 95.9547C219.516 106.02 217.397 115.093 213.159 123.172C209.053 131.118 203.226 137.409 195.677 142.045C188.26 146.68 179.519 148.998 169.453 148.998ZM169.453 135.489C176.34 135.489 182.3 133.833 187.333 130.522C192.366 127.079 196.273 122.377 199.054 116.417C201.835 110.457 203.226 103.57 203.226 95.756C203.226 84.1011 200.113 74.7639 193.889 67.7444C187.796 60.7249 179.651 57.2152 169.453 57.2152C159.387 57.2152 151.242 60.7249 145.017 67.7444C138.792 74.7639 135.68 84.1011 135.68 95.756C135.68 103.57 137.071 110.457 139.852 116.417C142.633 122.377 146.54 127.079 151.573 130.522C156.738 133.833 162.698 135.489 169.453 135.489Z" fill="var(--blackberry)"/>
+<path id="soundcheck-header-Vector_19" d="M57.2153 148.798C40.5275 148.798 27.217 144.693 17.2838 136.481C7.48302 128.27 1.72176 116.549 0 101.318H15.8931C17.35 112.31 21.522 120.588 28.409 126.151C35.296 131.713 44.8319 134.495 57.0166 134.495C67.3472 134.495 75.0951 132.574 80.2603 128.733C85.558 124.76 88.2069 118.999 88.2069 111.45C88.2069 104.96 86.4189 99.7945 82.843 95.9537C79.267 92.1129 73.7044 88.9342 66.1552 86.4178L42.1168 78.0739C29.9321 73.8358 20.926 68.7367 15.0985 62.7768C9.271 56.6844 6.35725 49.0027 6.35725 39.7317C6.35725 32.0501 8.27767 25.4279 12.1185 19.8653C15.9594 14.1703 21.3895 9.73345 28.409 6.55482C35.4284 3.3762 43.5737 1.78688 52.8447 1.78688C67.1485 1.78688 78.6048 5.5615 87.2136 13.1107C95.8223 20.5275 100.789 31.123 102.113 44.897H86.2203C84.4985 34.9638 80.9225 27.6794 75.4924 23.0439C70.1947 18.4084 62.513 16.0907 52.4473 16.0907C42.9115 16.0907 35.4947 18.0111 30.197 21.852C24.8992 25.6928 22.2504 31.123 22.2504 38.1424C22.2504 44.1023 24.1046 48.8703 27.813 52.4462C31.5214 56.0222 37.2826 59.1346 45.0968 61.7835L70.7244 70.7234C81.8496 74.5642 90.1935 79.7957 95.7561 86.4178C101.319 92.9075 104.1 101.185 104.1 111.251C104.1 123.171 99.9943 132.442 91.7828 139.064C83.7038 145.554 72.1813 148.798 57.2153 148.798Z" fill="var(--blackberry)"/>
+</g>
+</svg>
+    </a>
+    <nav class="header-section-nav" aria-label="Page sections">
+      <a href="#how-it-works">How It Works</a>
+      <a href="#practice">A Practice Call</a>
+      <a href="#who-for">Who It’s For</a>
+    </nav>
+    <details class="header-menu">
+      <summary aria-label="Page sections"><span class="menu-glyph" aria-hidden="true"></span></summary>
+      <nav aria-label="Page sections">
+        <a href="#how-it-works">How It Works</a>
+        <a href="#practice">A Practice Call</a>
+        <a href="#who-for">Who It’s For</a>
+      </nav>
+    </details>
+    <nav class="header-nav" aria-label="Main navigation" data-figma-node="42:2349">
+      <button type="button" class="pill pill--outline" data-dialog="Sign In">Sign In</button>
+      <button type="button" class="pill pill--solid" data-book-call>Book a Call</button>
+    </nav>
+  </header>
+  <main>
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-visual photo-mask" data-figma-node="49:3792">
+        <svg class="hero-mask-defs" xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true" focusable="false"><defs><clipPath id="hero-signal-clip" clipPathUnits="objectBoundingBox"></clipPath></defs></svg>
+        <div class="mask-photo">
+          <img class="hero-photo" src="assets/hero-video-poster.jpg" alt="A woman on a practice call in a sunlit office." fetchpriority="high">
+          <video class="hero-video" src="assets/hero-video.mp4" poster="assets/hero-video-poster.jpg" muted loop playsinline preload="metadata" aria-hidden="true" hidden></video>
+          <div class="hero-shade" aria-hidden="true"></div>
+          <div class="hero-overlay" data-figma-node="44:2767">
+            <div class="hero-symbol" aria-hidden="true" data-figma-node="44:2712"><svg class="palette-icon" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="56.01" height="32.0091" viewBox="0 0 56.01 32.0091"><defs><clipPath id="palette-icon-2-shape"><path d="M40.0068 0C48.8444 0 56.01 7.16555 56.01 16.0047C56.01 24.8438 48.8444 32.0091 40.0053 32.0091C31.3479 32.0091 24.2967 25.1358 24.01 16.5484V32.0091C15.1677 32.0091 8.00539 24.847 8.00533 16.0047C8.00533 7.16394 15.1677 1.73969e-05 24.01 0V15.4604C24.2971 6.87328 31.3513 6.50034e-05 40.0068 0ZM8.00058 29.8618C3.21726 27.099 3.29849e-05 21.9253 5.698e-06 16.0047C-0.004813 10.2865 3.04698 5.00184 8.00058 2.14914V29.8618Z" fill="#210216"/></clipPath></defs><g clip-path="url(#palette-icon-2-shape)"><g transform="translate(-0.07 0)"><g>
+<path d="M0.5 1.92892e-07L0.5 31.9978" style="stroke:var(--white)"/>
+<path d="M1.4844 1.92892e-07V31.9978" style="stroke:var(--white)"/>
+<path d="M2.4688 1.92892e-07L2.4688 31.9978" style="stroke:var(--white)"/>
+<path d="M3.4532 1.92892e-07V31.9978" style="stroke:var(--white)"/>
+<path d="M4.43761 1.92892e-07V31.9978" style="stroke:var(--white)"/>
+<path d="M5.42201 1.92892e-07V31.9978" style="stroke:var(--white)"/>
+<path d="M6.40641 1.92892e-07V31.9978" style="stroke:var(--white)"/>
+<path d="M7.39247 1.92892e-07V31.9978" style="stroke:var(--white)"/>
+<path d="M8.37687 1.92892e-07V31.9978" style="stroke:var(--white)"/>
+<path d="M10.3672 1.92892e-07V31.9978" style="stroke:var(--white)"/>
+<path d="M12.3692 1.92892e-07V31.9978" style="stroke:var(--white)"/>
+<path d="M14.3595 1.92892e-07L14.3595 31.9978" style="stroke:var(--white)"/>
+<path d="M16.3615 1.92892e-07V31.9978" style="stroke:var(--white)"/>
+<path d="M18.3535 1.92892e-07V31.9978" style="stroke:var(--white)"/>
+<path d="M20.3538 1.92892e-07V31.9978" style="stroke:var(--white)"/>
+<path d="M24.3487 1.92892e-07V31.9978" style="stroke:var(--white)"/>
+<path d="M22.3458 1.92892e-07V31.9978" style="stroke:var(--white)"/>
+<path d="M28.34 1.92892e-07V31.9978" style="stroke:var(--white)"/>
+<path d="M32.3323 1.92892e-07V31.9978" style="stroke:var(--white)"/>
+<path d="M36.3262 1.92892e-07V31.9978" style="stroke:var(--white)"/>
+<path d="M40.3202 1.92892e-07V31.9978" style="stroke:var(--white)"/>
+<path d="M44.3125 1.92892e-07V31.9978" style="stroke:var(--white)"/>
+<path d="M48.3048 1.92892e-07V31.9978" style="stroke:var(--white)"/>
+<path d="M52.2987 1.92892e-07V31.9978" style="stroke:var(--white)"/>
+<path d="M56.291 1.92892e-07V31.9978" style="stroke:var(--white)"/>
+</g></g></g></svg></div>
+            <h1 id="hero-title" data-figma-node="28:2235">Practice for the calls that count.</h1>
+            <p class="hero-description" data-figma-node="28:2225">Soundcheck Gives Your Team An AI Caller That Hesitates, Pushes Back And Hangs Up, The Way People Do.</p>
+            <button class="pill hero-cta" type="button" data-book-call data-figma-node="44:2765">Book a Call</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="how-it-works" class="how-it-works" aria-labelledby="how-title" data-figma-node="46:2879">
+      <div class="how-layout">
+        <h2 id="how-title" data-figma-node="28:2144">How<br>It Works</h2>
+        <ol class="steps">
+          <li class="step" data-figma-node="46:2776">
+            <div class="step-content">
+              <p class="step-label"><span>01</span><span>Pick a call</span></p>
+              <div class="step-detail">
+                <h3>Choose A Scenario To Practice</h3>
+                <button type="button" class="step-art tinted-art" data-mode="phase" aria-label="Play customer example: Objection: existing provider" aria-pressed="false">
+                  <svg class="palette-icon step-static" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="271" height="125" viewBox="0 0 271 125" preserveAspectRatio="none"><g style="fill:var(--blackberry);"><rect x="2.50000" y="3" width="0.35000" height="119"/><rect x="16.16579" y="3" width="0.66579" height="119"/><rect x="29.83158" y="3" width="0.98158" height="119"/><rect x="43.49737" y="3" width="1.29737" height="119"/><rect x="57.16316" y="3" width="1.61316" height="119"/><rect x="70.82895" y="3" width="1.92895" height="119"/><rect x="84.49474" y="3" width="2.24474" height="119"/><rect x="98.16053" y="3" width="2.56053" height="119"/><rect x="111.82632" y="3" width="2.87632" height="119"/><rect x="125.49211" y="3" width="3.19211" height="119"/><rect x="139.15789" y="3" width="3.50789" height="119"/><rect x="152.82368" y="3" width="3.82368" height="119"/><rect x="166.48947" y="3" width="4.13947" height="119"/><rect x="180.15526" y="3" width="4.45526" height="119"/><rect x="193.82105" y="3" width="4.77105" height="119"/><rect x="207.48684" y="3" width="5.08684" height="119"/><rect x="221.15263" y="3" width="5.40263" height="119"/><rect x="234.81842" y="3" width="5.71842" height="119"/><rect x="248.48421" y="3" width="6.03421" height="119"/><rect x="262.15000" y="3" width="6.35000" height="119"/></g></svg><svg class="live-line" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"></svg>
+                <span class="step-player" aria-hidden="true"><span class="step-player__icon"></span><span class="step-player__track"><span class="step-player__progress"></span></span><span class="step-player__time">0:00</span></span></button>
+              </div>
+            </div>
+          </li>
+          <li class="step" data-figma-node="46:2777">
+            <div class="step-content">
+              <p class="step-label"><span>02</span><span>Talk it through</span></p>
+              <div class="step-detail">
+                <h3>Rehearse With An<br>AI Caller</h3>
+                <button type="button" class="step-art tinted-art" data-mode="interference" aria-label="Play customer example: Objection: short on time" aria-pressed="false">
+                  <svg class="palette-icon step-static" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="271" height="125" viewBox="0 0 271 125" preserveAspectRatio="none"><g style="fill:var(--blackberry);"><rect x="2.50000" y="3" width="6.30000" height="119"/><rect x="31.77500" y="3" width="9.48750" height="119"/><rect x="61.05000" y="3" width="12.67500" height="119"/><rect x="90.32500" y="3" width="15.86250" height="119"/><rect x="119.60000" y="3" width="19.05000" height="119"/><rect x="148.87500" y="3" width="22.23750" height="119"/><rect x="178.15000" y="3" width="25.42500" height="119"/><rect x="207.42500" y="3" width="28.61250" height="119"/><rect x="236.70000" y="3" width="31.80000" height="119"/></g></svg><svg class="live-line" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"></svg>
+                <span class="step-player" aria-hidden="true"><span class="step-player__icon"></span><span class="step-player__track"><span class="step-player__progress"></span></span><span class="step-player__time">0:00</span></span></button>
+              </div>
+            </div>
+          </li>
+          <li class="step" data-figma-node="46:2778">
+            <div class="step-content">
+              <p class="step-label"><span>03</span><span>Hear what to change</span></p>
+              <div class="step-detail">
+                <h3>Get Feedback Before The Real Call</h3>
+                <button type="button" class="step-art tinted-art" data-mode="resonance" aria-label="Play customer example: Objection: not the right fit" aria-pressed="false">
+                  <svg class="palette-icon step-static" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="271" height="125" viewBox="0 0 271 125" preserveAspectRatio="none"><g style="fill:var(--blackberry);"><rect x="2.50000" y="3" width="3.80000" height="119"/><rect x="20.61640" y="3" width="3.80000" height="119"/><rect x="37.05013" y="3" width="3.80000" height="119"/><rect x="51.90230" y="3" width="3.80000" height="119"/><rect x="65.27762" y="3" width="3.80000" height="119"/><rect x="77.28497" y="3" width="3.80000" height="119"/><rect x="88.03816" y="3" width="3.80000" height="119"/><rect x="97.65682" y="3" width="3.80000" height="119"/><rect x="106.26787" y="3" width="3.80000" height="119"/><rect x="114.00754" y="3" width="3.80000" height="119"/><rect x="121.02477" y="3" width="3.80000" height="119"/><rect x="127.48768" y="3" width="3.80000" height="119"/><rect x="133.60000" y="3" width="3.80000" height="119"/><rect x="139.71232" y="3" width="3.80000" height="119"/><rect x="146.17523" y="3" width="3.80000" height="119"/><rect x="153.19246" y="3" width="3.80000" height="119"/><rect x="160.93213" y="3" width="3.80000" height="119"/><rect x="169.54318" y="3" width="3.80000" height="119"/><rect x="179.16184" y="3" width="3.80000" height="119"/><rect x="189.91503" y="3" width="3.80000" height="119"/><rect x="201.92238" y="3" width="3.80000" height="119"/><rect x="215.29770" y="3" width="3.80000" height="119"/><rect x="230.14987" y="3" width="3.80000" height="119"/><rect x="246.58360" y="3" width="3.80000" height="119"/><rect x="264.70000" y="3" width="3.80000" height="119"/></g></svg><svg class="live-line" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"></svg>
+                <span class="step-player" aria-hidden="true"><span class="step-player__icon"></span><span class="step-player__track"><span class="step-player__progress"></span></span><span class="step-player__time">0:00</span></span></button>
+              </div>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="practice-call" aria-label="Practice call in progress" data-figma-node="28:2222">
+      <figure class="practice-visual">
+        <video class="practice-photo practice-video" src="assets/practice-call-video.mp4?v=20261231-111533" poster="assets/practice-call-weavy-a.jpg?v=20261231-111533" muted loop playsinline preload="metadata" aria-label="A man rehearsing a call at his laptop, wearing headphones."></video>
+        <div class="conversation" aria-label="Example practice conversation">
+          <div class="conversation-message caller-message"><div class="message-meta"><svg class="palette-icon" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="56.01" height="32.0091" viewBox="0 0 56.01 32.0091"><defs><clipPath id="palette-icon-6-shape"><path d="M40.0068 0C48.8444 0 56.01 7.16555 56.01 16.0047C56.01 24.8438 48.8444 32.0091 40.0053 32.0091C31.3479 32.0091 24.2967 25.1358 24.01 16.5484V32.0091C15.1677 32.0091 8.00539 24.847 8.00533 16.0047C8.00533 7.16394 15.1677 1.73969e-05 24.01 0V15.4604C24.2971 6.87328 31.3513 6.50034e-05 40.0068 0ZM8.00058 29.8618C3.21726 27.099 3.29849e-05 21.9253 5.698e-06 16.0047C-0.004813 10.2865 3.04698 5.00184 8.00058 2.14914V29.8618Z" fill="#210216"/></clipPath></defs><g clip-path="url(#palette-icon-6-shape)"><g transform="translate(-0.07 0)"><g>
+<path d="M0.5 1.92892e-07L0.5 31.9978" style="stroke:var(--white)"/>
+<path d="M1.4844 1.92892e-07V31.9978" style="stroke:var(--white)"/>
+<path d="M2.4688 1.92892e-07L2.4688 31.9978" style="stroke:var(--white)"/>
+<path d="M3.4532 1.92892e-07V31.9978" style="stroke:var(--white)"/>
+<path d="M4.43761 1.92892e-07V31.9978" style="stroke:var(--white)"/>
+<path d="M5.42201 1.92892e-07V31.9978" style="stroke:var(--white)"/>
+<path d="M6.40641 1.92892e-07V31.9978" style="stroke:var(--white)"/>
+<path d="M7.39247 1.92892e-07V31.9978" style="stroke:var(--white)"/>
+<path d="M8.37687 1.92892e-07V31.9978" style="stroke:var(--white)"/>
+<path d="M10.3672 1.92892e-07V31.9978" style="stroke:var(--white)"/>
+<path d="M12.3692 1.92892e-07V31.9978" style="stroke:var(--white)"/>
+<path d="M14.3595 1.92892e-07L14.3595 31.9978" style="stroke:var(--white)"/>
+<path d="M16.3615 1.92892e-07V31.9978" style="stroke:var(--white)"/>
+<path d="M18.3535 1.92892e-07V31.9978" style="stroke:var(--white)"/>
+<path d="M20.3538 1.92892e-07V31.9978" style="stroke:var(--white)"/>
+<path d="M24.3487 1.92892e-07V31.9978" style="stroke:var(--white)"/>
+<path d="M22.3458 1.92892e-07V31.9978" style="stroke:var(--white)"/>
+<path d="M28.34 1.92892e-07V31.9978" style="stroke:var(--white)"/>
+<path d="M32.3323 1.92892e-07V31.9978" style="stroke:var(--white)"/>
+<path d="M36.3262 1.92892e-07V31.9978" style="stroke:var(--white)"/>
+<path d="M40.3202 1.92892e-07V31.9978" style="stroke:var(--white)"/>
+<path d="M44.3125 1.92892e-07V31.9978" style="stroke:var(--white)"/>
+<path d="M48.3048 1.92892e-07V31.9978" style="stroke:var(--white)"/>
+<path d="M52.2987 1.92892e-07V31.9978" style="stroke:var(--white)"/>
+<path d="M56.291 1.92892e-07V31.9978" style="stroke:var(--white)"/>
+</g></g></g></svg> <span>AI caller</span><time>0:04</time></div><p>I already have a provider. Why should I switch?</p></div>
+          <div class="conversation-message rep-message"><div class="message-meta"><span>You</span><time>0:06</time></div><p>What’s working well with your current setup?</p></div>
+          <div class="conversation-message caller-message"><div class="message-meta"><svg class="palette-icon" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="56.01" height="32.0091" viewBox="0 0 56.01 32.0091"><defs><clipPath id="palette-icon-7-shape"><path d="M40.0068 0C48.8444 0 56.01 7.16555 56.01 16.0047C56.01 24.8438 48.8444 32.0091 40.0053 32.0091C31.3479 32.0091 24.2967 25.1358 24.01 16.5484V32.0091C15.1677 32.0091 8.00539 24.847 8.00533 16.0047C8.00533 7.16394 15.1677 1.73969e-05 24.01 0V15.4604C24.2971 6.87328 31.3513 6.50034e-05 40.0068 0ZM8.00058 29.8618C3.21726 27.099 3.29849e-05 21.9253 5.698e-06 16.0047C-0.004813 10.2865 3.04698 5.00184 8.00058 2.14914V29.8618Z" fill="#210216"/></clipPath></defs><g clip-path="url(#palette-icon-7-shape)"><g transform="translate(-0.07 0)"><g>
+<path d="M0.5 1.92892e-07L0.5 31.9978" style="stroke:var(--white)"/>
+<path d="M1.4844 1.92892e-07V31.9978" style="stroke:var(--white)"/>
+<path d="M2.4688 1.92892e-07L2.4688 31.9978" style="stroke:var(--white)"/>
+<path d="M3.4532 1.92892e-07V31.9978" style="stroke:var(--white)"/>
+<path d="M4.43761 1.92892e-07V31.9978" style="stroke:var(--white)"/>
+<path d="M5.42201 1.92892e-07V31.9978" style="stroke:var(--white)"/>
+<path d="M6.40641 1.92892e-07V31.9978" style="stroke:var(--white)"/>
+<path d="M7.39247 1.92892e-07V31.9978" style="stroke:var(--white)"/>
+<path d="M8.37687 1.92892e-07V31.9978" style="stroke:var(--white)"/>
+<path d="M10.3672 1.92892e-07V31.9978" style="stroke:var(--white)"/>
+<path d="M12.3692 1.92892e-07V31.9978" style="stroke:var(--white)"/>
+<path d="M14.3595 1.92892e-07L14.3595 31.9978" style="stroke:var(--white)"/>
+<path d="M16.3615 1.92892e-07V31.9978" style="stroke:var(--white)"/>
+<path d="M18.3535 1.92892e-07V31.9978" style="stroke:var(--white)"/>
+<path d="M20.3538 1.92892e-07V31.9978" style="stroke:var(--white)"/>
+<path d="M24.3487 1.92892e-07V31.9978" style="stroke:var(--white)"/>
+<path d="M22.3458 1.92892e-07V31.9978" style="stroke:var(--white)"/>
+<path d="M28.34 1.92892e-07V31.9978" style="stroke:var(--white)"/>
+<path d="M32.3323 1.92892e-07V31.9978" style="stroke:var(--white)"/>
+<path d="M36.3262 1.92892e-07V31.9978" style="stroke:var(--white)"/>
+<path d="M40.3202 1.92892e-07V31.9978" style="stroke:var(--white)"/>
+<path d="M44.3125 1.92892e-07V31.9978" style="stroke:var(--white)"/>
+<path d="M48.3048 1.92892e-07V31.9978" style="stroke:var(--white)"/>
+<path d="M52.2987 1.92892e-07V31.9978" style="stroke:var(--white)"/>
+<path d="M56.291 1.92892e-07V31.9978" style="stroke:var(--white)"/>
+</g></g></g></svg> <span>AI caller</span><time>0:04</time></div><p>It’s fine, honestly. I’m just not sure I have time for a change.</p></div>
+          <div class="conversation-message speaking-message"><span class="speaking-wave" aria-hidden="true"></span><span>0:02</span></div>
+        </div>
+      </figure>
+    </section>
+    <section id="practice" class="call-examples" aria-labelledby="examples-title">
+      <div class="call-sticky">
+      <h2 id="examples-title" data-figma-node="28:2221">A Practice Call</h2>
+      <div class="call-carousel">
+        <div class="call-controls" aria-label="Practice call examples">
+          <button class="round-arrow" id="call-prev" type="button" aria-label="Previous practice call">←</button>
+          <button class="round-arrow" id="call-next" type="button" aria-label="Next practice call">→</button>
+        </div>
+        <div class="call-viewport">
+          <div class="call-track" data-figma-node="43:2576">
+            <article class="call-example">
+              <div class="caller-copy"><div><p class="caller-label">Caller</p><blockquote>“I already have a provider. Why should I switch?”</blockquote></div><button class="example-player" type="button" aria-pressed="true" aria-label="Pause animated pattern"><span class="example-play-icon"></span><span class="example-line"></span><span class="example-time">00:26</span></button></div>
+              <div class="pattern-art" data-pattern="0" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg"></svg></div>
+            </article>
+            <article class="call-example">
+              <div class="caller-copy"><div><p class="caller-label">Caller</p><blockquote>“Can you send me something? I’m in the middle of a meeting.”</blockquote></div><button class="example-player" type="button" aria-pressed="true" aria-label="Pause animated pattern"><span class="example-play-icon"></span><span class="example-line"></span><span class="example-time">00:26</span></button></div>
+              <div class="pattern-art" data-pattern="1" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg"></svg></div>
+            </article>
+            <article class="call-example">
+              <div class="caller-copy"><div><p class="caller-label">Caller</p><blockquote>“I’m not convinced this is the right fit for us.”</blockquote></div><button class="example-player" type="button" aria-pressed="true" aria-label="Pause animated pattern"><span class="example-play-icon"></span><span class="example-line"></span><span class="example-time">00:26</span></button></div>
+              <div class="pattern-art" data-pattern="2" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg"></svg></div>
+            </article>
+          </div>
+        </div>
+      </div>
+      </div>
+    </section>
+    <section class="brand-interlude" aria-labelledby="interlude-title">
+      <div class="interlude-copy"><h2 id="interlude-title">Room to rehearse</h2><p>Every call is different. Practice the pauses, the pushback and the unexpected, before it’s a real conversation.</p><a class="pill pill--solid interlude-cta" href="#book-a-call">Book a Call</a></div>
+      <div class="interlude-pattern" data-pattern="3" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg"></svg></div>
+    </section>
+    <section id="who-for" class="audience-intro" aria-labelledby="audience-title">
+      <div class="audience-stage">
+        <div class="audience-copy">
+          <h2 id="audience-title" data-figma-node="91:214">For Every First Call</h2>
+          <div class="audience-headline" data-figma-node="91:215">
+            <ul class="audience-list">
+              <li><span>The New Hire In</span><span>Week One</span></li>
+              <li><span>The Rep Facing</span><span>A Tough Call</span></li>
+              <li><span>The Team With</span><span>A New Pitch</span></li>
+              <li><span>The Manager Who</span><span>Can’t Hear It All</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section id="book-a-call" class="cta-section" aria-labelledby="cta-title">
+      <figure class="cta-visual photo-mask">
+        <svg class="hero-mask-defs" xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true" focusable="false"><defs><clipPath id="cta-signal-clip" clipPathUnits="objectBoundingBox"></clipPath></defs></svg>
+        <div class="mask-photo"><img src="assets/cta-team-coaching.jpg" alt="Two colleagues reviewing a practice call together at a laptop in a daylit office." loading="lazy"></div>
+      </figure>
+      <div class="cta-card" data-figma-node="49:3890">
+        <div class="cta-heading"><h2 id="cta-title">Receive A Live Call From Our<br>AI Customer</h2><svg class="palette-icon" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="56.01" height="32.0091" viewBox="0 0 56.01 32.0091"><defs><clipPath id="palette-icon-8-shape"><path d="M40.0068 0C48.8444 0 56.01 7.16555 56.01 16.0047C56.01 24.8438 48.8444 32.0091 40.0053 32.0091C31.3479 32.0091 24.2967 25.1358 24.01 16.5484V32.0091C15.1677 32.0091 8.00539 24.847 8.00533 16.0047C8.00533 7.16394 15.1677 1.73969e-05 24.01 0V15.4604C24.2971 6.87328 31.3513 6.50034e-05 40.0068 0ZM8.00058 29.8618C3.21726 27.099 3.29849e-05 21.9253 5.698e-06 16.0047C-0.004813 10.2865 3.04698 5.00184 8.00058 2.14914V29.8618Z" fill="#210216"/></clipPath></defs><g clip-path="url(#palette-icon-8-shape)"><g transform="translate(-0.07 0)"><g>
+<path d="M0.5 1.92892e-07L0.5 31.9978" style="stroke:var(--blackberry)"/>
+<path d="M1.4844 1.92892e-07V31.9978" style="stroke:var(--blackberry)"/>
+<path d="M2.4688 1.92892e-07L2.4688 31.9978" style="stroke:var(--blackberry)"/>
+<path d="M3.4532 1.92892e-07V31.9978" style="stroke:var(--blackberry)"/>
+<path d="M4.43761 1.92892e-07V31.9978" style="stroke:var(--blackberry)"/>
+<path d="M5.42201 1.92892e-07V31.9978" style="stroke:var(--blackberry)"/>
+<path d="M6.40641 1.92892e-07V31.9978" style="stroke:var(--blackberry)"/>
+<path d="M7.39247 1.92892e-07V31.9978" style="stroke:var(--blackberry)"/>
+<path d="M8.37687 1.92892e-07V31.9978" style="stroke:var(--blackberry)"/>
+<path d="M10.3672 1.92892e-07V31.9978" style="stroke:var(--blackberry)"/>
+<path d="M12.3692 1.92892e-07V31.9978" style="stroke:var(--blackberry)"/>
+<path d="M14.3595 1.92892e-07L14.3595 31.9978" style="stroke:var(--blackberry)"/>
+<path d="M16.3615 1.92892e-07V31.9978" style="stroke:var(--blackberry)"/>
+<path d="M18.3535 1.92892e-07V31.9978" style="stroke:var(--blackberry)"/>
+<path d="M20.3538 1.92892e-07V31.9978" style="stroke:var(--blackberry)"/>
+<path d="M24.3487 1.92892e-07V31.9978" style="stroke:var(--blackberry)"/>
+<path d="M22.3458 1.92892e-07V31.9978" style="stroke:var(--blackberry)"/>
+<path d="M28.34 1.92892e-07V31.9978" style="stroke:var(--blackberry)"/>
+<path d="M32.3323 1.92892e-07V31.9978" style="stroke:var(--blackberry)"/>
+<path d="M36.3262 1.92892e-07V31.9978" style="stroke:var(--blackberry)"/>
+<path d="M40.3202 1.92892e-07V31.9978" style="stroke:var(--blackberry)"/>
+<path d="M44.3125 1.92892e-07V31.9978" style="stroke:var(--blackberry)"/>
+<path d="M48.3048 1.92892e-07V31.9978" style="stroke:var(--blackberry)"/>
+<path d="M52.2987 1.92892e-07V31.9978" style="stroke:var(--blackberry)"/>
+<path d="M56.291 1.92892e-07V31.9978" style="stroke:var(--blackberry)"/>
+</g></g></g></svg></div>
+        <div class="cta-art" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg"></svg></div>
+        <form id="call-form">
+          <label>Name<input name="name" placeholder="Your name" autocomplete="name" required></label>
+          <label>Work Email<input name="email" type="email" placeholder="you@company.com" autocomplete="email" required></label>
+          <label>Phone Number<input name="phone" type="tel" placeholder="+972 (IL) | Phone number" autocomplete="tel" required></label>
+          <button class="pill pill--solid pill--arrow" type="submit">Book a Call <span aria-hidden="true" class="pill-arrow">→</span></button>
+          <p class="form-status" role="status" hidden></p>
+        </form>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer" data-figma-node="51:4384">
+    <div class="footer-grid" data-figma-node="51:4383">
+      <div class="footer-note"><p>Get The Nerves Out<br>Before The Call.</p></div>
+      <div class="footer-links">
+        <div class="footer-link-group"><p class="footer-label">Soundcheck</p><a href="#how-it-works">How It Works</a><a href="#practice">A Practice Call</a><a href="#who-for">Who It’s For</a></div>
+        <div class="footer-link-group"><p class="footer-label">Get Started</p><a href="#book-a-call">Book a Call</a><button type="button" data-dialog="Sign In">Sign In</button></div>
+        <div class="footer-link-group"><p class="footer-label">Socials</p><a href="https://www.linkedin.com/company/harmony-ai-platform" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a><a href="https://www.youtube.com/channel/UC83w9fD_-5N21qZmD2p7mpQ" target="_blank" rel="noopener noreferrer">YouTube ↗</a></div>
+      </div>
+      <svg class="palette-icon footer-symbol" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="56.01" height="32.0091" viewBox="0 0 56.01 32.0091"><defs><clipPath id="palette-icon-9-shape"><path d="M40.0068 0C48.8444 0 56.01 7.16555 56.01 16.0047C56.01 24.8438 48.8444 32.0091 40.0053 32.0091C31.3479 32.0091 24.2967 25.1358 24.01 16.5484V32.0091C15.1677 32.0091 8.00539 24.847 8.00533 16.0047C8.00533 7.16394 15.1677 1.73969e-05 24.01 0V15.4604C24.2971 6.87328 31.3513 6.50034e-05 40.0068 0ZM8.00058 29.8618C3.21726 27.099 3.29849e-05 21.9253 5.698e-06 16.0047C-0.004813 10.2865 3.04698 5.00184 8.00058 2.14914V29.8618Z" fill="#210216"/></clipPath></defs><g clip-path="url(#palette-icon-9-shape)"><g transform="translate(-0.07 0)"><g>
+<path d="M0.5 1.92892e-07L0.5 31.9978" style="stroke:var(--blackberry)"/>
+<path d="M1.4844 1.92892e-07V31.9978" style="stroke:var(--blackberry)"/>
+<path d="M2.4688 1.92892e-07L2.4688 31.9978" style="stroke:var(--blackberry)"/>
+<path d="M3.4532 1.92892e-07V31.9978" style="stroke:var(--blackberry)"/>
+<path d="M4.43761 1.92892e-07V31.9978" style="stroke:var(--blackberry)"/>
+<path d="M5.42201 1.92892e-07V31.9978" style="stroke:var(--blackberry)"/>
+<path d="M6.40641 1.92892e-07V31.9978" style="stroke:var(--blackberry)"/>
+<path d="M7.39247 1.92892e-07V31.9978" style="stroke:var(--blackberry)"/>
+<path d="M8.37687 1.92892e-07V31.9978" style="stroke:var(--blackberry)"/>
+<path d="M10.3672 1.92892e-07V31.9978" style="stroke:var(--blackberry)"/>
+<path d="M12.3692 1.92892e-07V31.9978" style="stroke:var(--blackberry)"/>
+<path d="M14.3595 1.92892e-07L14.3595 31.9978" style="stroke:var(--blackberry)"/>
+<path d="M16.3615 1.92892e-07V31.9978" style="stroke:var(--blackberry)"/>
+<path d="M18.3535 1.92892e-07V31.9978" style="stroke:var(--blackberry)"/>
+<path d="M20.3538 1.92892e-07V31.9978" style="stroke:var(--blackberry)"/>
+<path d="M24.3487 1.92892e-07V31.9978" style="stroke:var(--blackberry)"/>
+<path d="M22.3458 1.92892e-07V31.9978" style="stroke:var(--blackberry)"/>
+<path d="M28.34 1.92892e-07V31.9978" style="stroke:var(--blackberry)"/>
+<path d="M32.3323 1.92892e-07V31.9978" style="stroke:var(--blackberry)"/>
+<path d="M36.3262 1.92892e-07V31.9978" style="stroke:var(--blackberry)"/>
+<path d="M40.3202 1.92892e-07V31.9978" style="stroke:var(--blackberry)"/>
+<path d="M44.3125 1.92892e-07V31.9978" style="stroke:var(--blackberry)"/>
+<path d="M48.3048 1.92892e-07V31.9978" style="stroke:var(--blackberry)"/>
+<path d="M52.2987 1.92892e-07V31.9978" style="stroke:var(--blackberry)"/>
+<path d="M56.291 1.92892e-07V31.9978" style="stroke:var(--blackberry)"/>
+</g></g></g></svg>
+    </div>
+    <div class="footer-bottom" data-figma-node="51:4382">
+      <a href="#top" data-top aria-label="Soundcheck home"><svg class="palette-icon footer-wordmark" aria-hidden="true" focusable="false" preserveAspectRatio="none" overflow="visible" style="display: block;" width="155.773" height="19.733" viewBox="0 0 155.773 19.733" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="palette-icon-10-Frame-43">
+<path id="palette-icon-10-Vector" d="M6.88067 19.733C4.8738 19.733 3.27309 19.1821 2.07853 18.0805C0.899901 16.9789 0.207057 15.4064 0 13.363H1.91129C2.0865 14.8378 2.58821 15.9483 3.41644 16.6946C4.24466 17.4409 5.39144 17.814 6.85677 17.814C8.09911 17.814 9.03087 17.5564 9.65206 17.0411C10.2891 16.508 10.6077 15.735 10.6077 14.7223C10.6077 13.8516 10.3927 13.1586 9.96267 12.6434C9.53254 12.1281 8.86363 11.7016 7.95576 11.3641L5.06493 10.2446C3.59961 9.67603 2.51653 8.99195 1.81573 8.19236C1.11492 7.37502 0.764518 6.34445 0.764518 5.10066C0.764518 4.07008 0.995466 3.18167 1.45736 2.43539C1.91926 1.67135 2.57229 1.07611 3.41644 0.649664C4.26059 0.223221 5.24013 0.0100002 6.35505 0.0100002C8.07522 0.0100002 9.45294 0.516401 10.4882 1.52921C11.5235 2.52424 12.1208 3.94571 12.2801 5.79363H10.3688C10.1618 4.46099 9.73164 3.48373 9.07865 2.86183C8.44155 2.23994 7.51776 1.92899 6.30728 1.92899C5.16049 1.92899 4.26856 2.18664 3.63146 2.70192C2.99437 3.2172 2.67581 3.94571 2.67581 4.88744C2.67581 5.68702 2.8988 6.32668 3.34476 6.80643C3.79073 7.28618 4.48358 7.70373 5.4233 8.05911L8.50526 9.25848C9.84315 9.77376 10.8466 10.4756 11.5155 11.3641C12.1845 12.2346 12.519 13.3452 12.519 14.6956C12.519 16.2948 12.0252 17.5386 11.0377 18.427C10.0662 19.2976 8.68046 19.733 6.88067 19.733Z" style="fill:var(--blackberry);"/>
+<path id="palette-icon-10-Vector_2" d="M20.5396 19.733C19.345 19.733 18.2937 19.422 17.3859 18.8001C16.478 18.1782 15.7692 17.3342 15.2596 16.2681C14.7658 15.1843 14.519 13.9672 14.519 12.6168C14.519 11.2486 14.7739 10.0403 15.2835 8.99198C15.7932 7.94364 16.494 7.11741 17.3859 6.51328C18.2937 5.90915 19.345 5.60709 20.5396 5.60709C21.7501 5.60709 22.8012 5.90915 23.6932 6.51328C24.6011 7.11741 25.3019 7.94364 25.7956 8.99198C26.3053 10.0403 26.5601 11.2486 26.5601 12.6168C26.5601 13.9672 26.3053 15.1843 25.7956 16.2681C25.3019 17.3342 24.6011 18.1782 23.6932 18.8001C22.8012 19.422 21.7501 19.733 20.5396 19.733ZM20.5396 17.9206C21.3678 17.9206 22.0845 17.6985 22.6898 17.2543C23.295 16.7923 23.7649 16.1616 24.0993 15.3619C24.4338 14.5624 24.6011 13.6384 24.6011 12.5901C24.6011 11.0265 24.2267 9.77379 23.4782 8.83206C22.7455 7.89033 21.766 7.41948 20.5396 7.41948C19.3291 7.41948 18.3495 7.89033 17.601 8.83206C16.8523 9.77379 16.478 11.0265 16.478 12.5901C16.478 13.6384 16.6453 14.5624 16.9797 15.3619C17.3143 16.1616 17.7841 16.7923 18.3893 17.2543C19.0105 17.6985 19.7273 17.9206 20.5396 17.9206Z" style="fill:var(--blackberry);"/>
+<path id="palette-icon-10-Vector_3" d="M32.6694 19.733C31.873 19.733 31.1642 19.5552 30.5431 19.1999C29.9219 18.8268 29.4361 18.3115 29.0857 17.6541C28.7353 16.9788 28.5601 16.2059 28.5601 15.3353V5.87357H30.4714V14.7756C30.4714 15.8062 30.6943 16.579 31.1403 17.0944C31.6022 17.6096 32.2553 17.8672 33.0994 17.8672C33.8639 17.8672 34.5409 17.6718 35.1301 17.2809C35.7195 16.89 36.1814 16.3481 36.5158 15.6551C36.8663 14.9444 37.0414 14.1359 37.0414 13.2297L37.352 16.4547C36.9538 17.4675 36.3327 18.267 35.4885 18.8534C34.6444 19.4398 33.7046 19.733 32.6694 19.733ZM37.1609 19.4665V16.2681H37.0414V5.87357H38.9527V19.4665H37.1609Z" style="fill:var(--blackberry);"/>
+<g id="palette-icon-10-Group-19">
+<path id="palette-icon-10-Vector_4" d="M48.8961 19.7328V6.13998H50.6879V9.3383H50.8074V19.7328H48.8961ZM57.6163 19.7328V10.8309C57.6163 9.80028 57.3854 9.02735 56.9234 8.51207C56.4616 7.99678 55.7767 7.73914 54.8688 7.73914C54.0724 7.73914 53.3637 7.93459 52.7425 8.3255C52.1373 8.7164 51.6594 9.25834 51.3091 9.95131C50.9745 10.6443 50.8074 11.4528 50.8074 12.3767L50.4968 9.15173C50.9109 8.13893 51.54 7.33935 52.3841 6.75299C53.2442 6.16663 54.2158 5.87345 55.2988 5.87345C56.5731 5.87345 57.5924 6.28212 58.357 7.09947C59.1374 7.89906 59.5276 8.95628 59.5276 10.2711V19.7328H57.6163Z" style="fill:var(--blackberry);"/>
+<path id="palette-icon-10-Vector_5" d="M40.9527 6.13846V19.733" stroke-width="0.623943" style="stroke:var(--blackberry);"/>
+<path id="palette-icon-10-Vector_6" d="M43.525 6.13846V19.733" stroke-width="1.24788" style="stroke:var(--blackberry);"/>
+<path id="palette-icon-10-Vector_7" d="M46.4254 6.13846V19.733" stroke-width="2" style="stroke:var(--blackberry);"/>
+</g>
+<path id="palette-icon-10-Vector_8" d="M71.2991 19.4665V16.2948L71.538 16.3748C71.2354 17.4054 70.678 18.2227 69.8657 18.8268C69.0693 19.4309 68.1136 19.733 66.9987 19.733C65.8997 19.733 64.9361 19.4399 64.1079 18.8535C63.2956 18.2671 62.6585 17.4498 62.1966 16.4015C61.7506 15.3531 61.5276 14.1271 61.5276 12.7234C61.5276 11.3019 61.7585 10.0581 62.2205 8.99201C62.6824 7.9259 63.3274 7.09966 64.1557 6.51331C64.9839 5.92695 65.9555 5.63377 67.0704 5.63377C68.2171 5.63377 69.1808 5.94472 69.9613 6.56661C70.7416 7.18851 71.2753 8.06804 71.562 9.20523L71.1797 9.25853V0.276585H73.091V19.4665H71.2991ZM67.3571 17.8673C68.5835 17.8673 69.5391 17.4054 70.224 16.4814C70.9248 15.5397 71.2753 14.2603 71.2753 12.6435C71.2753 11.062 70.9248 9.80936 70.224 8.8854C69.5232 7.96143 68.5676 7.49946 67.3571 7.49946C66.1466 7.49946 65.199 7.96143 64.5141 8.8854C63.8292 9.80936 63.4868 11.0887 63.4868 12.7234C63.4868 14.3225 63.8292 15.5841 64.5141 16.508C65.199 17.4142 66.1466 17.8673 67.3571 17.8673Z" style="fill:var(--blackberry);"/>
+<path id="palette-icon-10-Vector_9" d="M80.8727 19.733C79.7578 19.733 78.7623 19.4309 77.8862 18.8268C77.0262 18.2049 76.3413 17.3609 75.8316 16.2948C75.3379 15.211 75.091 13.9849 75.091 12.6168C75.091 11.2486 75.3379 10.0403 75.8316 8.99198C76.3413 7.94364 77.0262 7.11741 77.8862 6.51328C78.7623 5.90915 79.7498 5.60709 80.8488 5.60709C81.7567 5.60709 82.569 5.80254 83.2857 6.19345C84.0183 6.58436 84.6156 7.14406 85.0776 7.87256C85.5553 8.58331 85.8579 9.41842 85.9854 10.3779H84.2174C84.0581 9.50727 83.6918 8.79653 83.1184 8.24571C82.545 7.69489 81.8044 7.41948 80.8965 7.41948C80.1161 7.41948 79.4392 7.6327 78.8658 8.05914C78.2924 8.48558 77.8465 9.0897 77.5279 9.87152C77.2094 10.6533 77.0501 11.5684 77.0501 12.6168C77.0501 13.6651 77.2094 14.5891 77.5279 15.3886C77.8465 16.1882 78.2924 16.8101 78.8658 17.2543C79.4551 17.6985 80.14 17.9206 80.9204 17.9206C81.7965 17.9206 82.5291 17.6541 83.1184 17.1211C83.7078 16.5702 84.0821 15.8595 84.2413 14.9889H86.0093C85.8659 15.9306 85.5474 16.7656 85.0536 17.4942C84.5758 18.2049 83.9786 18.7558 83.2618 19.1466C82.545 19.5376 81.7487 19.733 80.8727 19.733Z" style="fill:var(--blackberry);"/>
+<g id="palette-icon-10-Group-18">
+<path id="palette-icon-10-Vector_10" d="M97.0093 19.733V0.543137H98.9206V19.733H97.0093ZM105.73 19.733V10.8311C105.73 9.80049 105.498 9.02757 105.037 8.51229C104.575 7.997 103.89 7.73936 102.982 7.73936C102.186 7.73936 101.477 7.93481 100.856 8.32571C100.25 8.71662 99.7727 9.25856 99.4223 9.95152C99.0878 10.6445 98.9206 11.453 98.9206 12.3769L98.61 9.15195C99.0241 8.13914 99.6532 7.33957 100.497 6.75321C101.357 6.16685 102.329 5.87367 103.412 5.87367C104.686 5.87367 105.706 6.28234 106.47 7.09969C107.251 7.89927 107.641 8.95649 107.641 10.2714V19.733H105.73Z" style="fill:var(--blackberry);"/>
+<path id="palette-icon-10-Vector_11" d="M88.0093 0.543137V19.7205" stroke-width="0.623943" style="stroke:var(--blackberry);"/>
+<path id="palette-icon-10-Vector_12" d="M91.0093 0.543137V19.7205" stroke-width="1.24788" style="stroke:var(--blackberry);"/>
+<path id="palette-icon-10-Vector_13" d="M94.0093 0.543137V19.7205" stroke-width="2" style="stroke:var(--blackberry);"/>
+</g>
+<path id="palette-icon-10-Vector_14" d="M115.59 19.733C114.427 19.733 113.4 19.4309 112.508 18.8268C111.617 18.2049 110.915 17.3609 110.405 16.2948C109.896 15.2287 109.641 14.0027 109.641 12.6168C109.641 11.2308 109.888 10.0137 110.381 8.96533C110.891 7.89922 111.6 7.07299 112.508 6.48663C113.416 5.90027 114.46 5.60709 115.638 5.60709C116.769 5.60709 117.749 5.8825 118.577 6.43333C119.42 6.98415 120.066 7.75708 120.512 8.7521C120.974 9.74714 121.204 10.9199 121.204 12.2703C121.204 12.4479 121.197 12.6168 121.181 12.7767C121.181 12.9366 121.164 13.1143 121.133 13.3097H111.074V11.524H119.962L119.341 12.5101C119.341 10.8754 119.014 9.62276 118.361 8.7521C117.724 7.86369 116.816 7.41948 115.638 7.41948C114.427 7.41948 113.447 7.89033 112.699 8.83206C111.966 9.75602 111.6 11.0087 111.6 12.5901C111.6 14.2071 111.966 15.5041 112.699 16.4814C113.447 17.4409 114.443 17.9206 115.685 17.9206C116.466 17.9206 117.151 17.734 117.74 17.3609C118.329 16.97 118.76 16.4192 119.03 15.7084H120.846C120.448 16.9522 119.779 17.9384 118.839 18.6669C117.915 19.3777 116.833 19.733 115.59 19.733Z" style="fill:var(--blackberry);"/>
+<path id="palette-icon-10-Vector_15" d="M128.986 19.733C127.872 19.733 126.876 19.4309 126 18.8268C125.14 18.2049 124.455 17.3609 123.945 16.2948C123.451 15.211 123.204 13.9849 123.204 12.6168C123.204 11.2486 123.451 10.0403 123.945 8.99198C124.455 7.94364 125.14 7.11741 126 6.51328C126.876 5.90915 127.863 5.60709 128.962 5.60709C129.87 5.60709 130.682 5.80254 131.399 6.19345C132.132 6.58436 132.729 7.14406 133.191 7.87256C133.669 8.58331 133.971 9.41842 134.099 10.3779H132.331C132.172 9.50727 131.805 8.79653 131.232 8.24571C130.658 7.69489 129.918 7.41948 129.01 7.41948C128.23 7.41948 127.552 7.6327 126.98 8.05914C126.406 8.48558 125.96 9.0897 125.641 9.87152C125.323 10.6533 125.164 11.5684 125.164 12.6168C125.164 13.6651 125.323 14.5891 125.641 15.3886C125.96 16.1882 126.406 16.8101 126.98 17.2543C127.569 17.6985 128.254 17.9206 129.034 17.9206C129.91 17.9206 130.642 17.6541 131.232 17.1211C131.821 16.5702 132.196 15.8595 132.355 14.9889H134.123C133.98 15.9306 133.661 16.7656 133.167 17.4942C132.689 18.2049 132.092 18.7558 131.375 19.1466C130.658 19.5376 129.863 19.733 128.986 19.733Z" style="fill:var(--blackberry);"/>
+<g id="palette-icon-10-Group-20">
+<path id="palette-icon-10-Vector_16" d="M139.189 0V19.733" stroke-width="1.24788" style="stroke:var(--blackberry);"/>
+<path id="palette-icon-10-Vector_17" d="M145.189 19.723V0H147.101V19.723H145.189ZM153.146 19.723L146.67 12.66L152.906 6.13011H155.534L148.535 13.273L148.654 12.0204L155.773 19.723H153.146Z" style="fill:var(--blackberry);"/>
+<path id="palette-icon-10-Vector_18" d="M136.123 0V19.733" stroke-width="0.623943" style="stroke:var(--blackberry);"/>
+<path id="palette-icon-10-Vector_19" d="M142.189 0V19.733" stroke-width="2" style="stroke:var(--blackberry);"/>
+</g>
+</g>
+</svg></a>
+      <span>© 2026 Soundcheck.  <a href="https://harmony.ai/" target="_blank" rel="noopener noreferrer">Harmony</a>. A <a href="https://monday.com/" target="_blank" rel="noopener noreferrer">monday.com</a> company.</span>
+    </div>
+  </footer>
+  <dialog class="booking-dialog" aria-labelledby="booking-title">
+    <button class="dialog-close" type="button" aria-label="Close">×</button>
+    <p id="booking-title">Book a Call</p>
+    <p class="dialog-message">The booking link will be connected in the next stage.</p>
+  </dialog>
+</body>
+</html>
